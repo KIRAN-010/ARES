@@ -10,7 +10,7 @@ class Settings:
     data_dir: Path = field(default_factory=lambda: Path(os.getenv("MJ_DATA_DIR", "data")).resolve())
     token: str = field(default_factory=lambda: os.getenv("MJ_TOKEN", ""))
     ollama_url: str = field(default_factory=lambda: os.getenv("MJ_OLLAMA_URL", "http://127.0.0.1:11434"))
-    model: str = field(default_factory=lambda: os.getenv("MJ_MODEL", "qwen2.5:3b"))
+    model: str = field(default_factory=lambda: os.getenv("MJ_MODEL", "huihui_ai/qwen2.5-abliterate:3b"))
     api_port: int = field(default_factory=lambda: int(os.getenv("MJ_PORT", "8765")))
     lab_port: int = field(default_factory=lambda: int(os.getenv("MJ_LAB_PORT", "8091")))
     enable_vm: bool = field(default_factory=lambda: os.getenv("MJ_ENABLE_VM", "0") == "1")
