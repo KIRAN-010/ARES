@@ -36,12 +36,12 @@ Click **Run lab demonstration** on Overview. This explicitly registers the bundl
 Install [Ollama](https://ollama.com/download/linux), start its local service, then:
 
 ```bash
-ollama pull qwen2.5:3b
+ollama pull huihui_ai/qwen2.5-abliterate:3b
 ```
 
 In Helpbot choose **Local Ollama** and enter an objective. Enable **Allow recovery proposals** if wanted; this never authorizes execution. The selected model must be installed; Ollama failures stop the mission rather than silently switching planners. The model chooses from structured actions after seeing each step's results. It cannot issue shell commands, approve changes, change scope or train the detector. Advanced API clients can further restrict a mission with `allowed_tools`.
 
-For an already installed alternative model, export `MJ_MODEL` before starting MJ. The model needs reliable JSON-schema output. The default is a modest 3B model, not a claim of expert-level reasoning. [Model listing](https://ollama.com/library/qwen2.5:3b) · [Ollama chat API](https://docs.ollama.com/api/chat).
+For an already installed alternative model, export `MJ_MODEL` before starting MJ. The model needs reliable JSON-schema output. The default is a modest, light (1.9 GB) abliterated Qwen2.5 3B model, not a claim of expert-level reasoning. [Model listing](https://ollama.com/huihui_ai/qwen2.5-abliterate) · [Ollama chat API](https://docs.ollama.com/api/chat).
 
 ## What is implemented
 
@@ -94,7 +94,7 @@ Export variables in the shell before starting MJ. `.env` files are **not automat
 |---|---|---|
 | `MJ_DATA_DIR` | `./data` | Local state, generated token, demo configuration |
 | `MJ_TOKEN` | generated | Optional operator token, at least 24 characters |
-| `MJ_MODEL` | `qwen2.5:3b` | Installed Ollama model name |
+| `MJ_MODEL` | `huihui_ai/qwen2.5-abliterate:3b` | Installed Ollama model name |
 | `MJ_OLLAMA_URL` | `http://127.0.0.1:11434` | Local HTTP Ollama service only |
 | `MJ_PORT` | `8765` | Loopback API/dashboard port |
 | `MJ_LAB_PORT` | `8091` | Bundled workload port; Overview's one-click demo assumes 8091 |
